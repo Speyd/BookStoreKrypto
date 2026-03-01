@@ -50,18 +50,28 @@ public class CardController : ControllerBase
         var userId = User.GetUserId();
 
         var book = _context.Books.FirstOrDefault(b => b.Id == dto.BookId);
-        if (book == null) return NotFound("Book not found");
+        if (book == null)
+            return NotFound("Book not found");
 
+        var cartItem = _context.CartItems
+            .FirstOrDefault(c => c.BookId == dto.BookId && c.UserId == userId);
 
-        var cartItem = new CartItem
+        if (cartItem == null)
         {
-            UserId = userId,
-            BookId = dto.BookId,
-            Quantity = dto.Quantity,
-            Book = book,
-        };
+            cartItem = new CartItem
+            {
+                UserId = userId,
+                BookId = dto.BookId,
+                Quantity = dto.Quantity,
+                Book = book
+            };
+            _context.CartItems.Add(cartItem);
+        }
+        else
+        {
+            cartItem.Quantity += dto.Quantity;
+        }
 
-        _context.CartItems.Add(cartItem);
         _context.SaveChanges();
 
         return Ok(cartItem);

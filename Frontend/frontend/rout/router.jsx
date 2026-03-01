@@ -1,14 +1,24 @@
 import { createBrowserRouter } from "react-router";
 import App from "../src/App";
+
 import Login from "../src/auth/Login";
 import Register from "../src/auth/Register";
 
+import Catalog from "../src/catalog/Catalog";
+import DetailItemCatalog from "../src/catalog/DetailItemCatalog";
+import { getBooks } from "../loaders/booksloader";
+import { getBook } from "../loaders/bookloader";
 
-//import HomePage from "./HomePage";
-//import { getBooks } from "./loaders/booksloader";
-//import { getBook } from "./loaders/bookloader";
-//import ElementDetailPage from "./ElementDetailPage";
+
 //import Basket from "./Basket";
+
+export const ROUTES = {
+  HOME: "/",
+  CATALOG: "/catalog",
+  BASKET: "/basket",
+  LOGIN: "/login",
+  REGISTER: "/register",
+};
 
 const router = createBrowserRouter([
     {
@@ -23,16 +33,16 @@ const router = createBrowserRouter([
                 path: "login",
                 element: <Login />,
             }, 
-           // {
-               // path: "home",
-               // element: <HomePage />,
-               // loader: getBooks
-           // },
-          //  {
-               // path: "home/:id",
-               // element: <ElementDetailPage />,
-                //loader: getBook
-           // }, 
+            {
+                path: "catalog",
+                element: <Catalog />,
+                loader: getBooks
+            },
+            {
+                path: "catalog/:id",
+                element: <DetailItemCatalog />,
+                loader: getBook
+            }, 
            // {
               //  path: "basket",
                // element: <Basket />,
