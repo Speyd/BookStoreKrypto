@@ -1,0 +1,5 @@
+wwwroot/lib/
+.vs/
+bin/
+obj/
+node_modules/
