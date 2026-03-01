@@ -3,6 +3,8 @@ import AuthForm from "./AuthForm";
 import { useNavigate } from "react-router";
 import { showSuccess, showError } from "../ui/notifications";
 import { CARD, AUTH_LOGIN } from "../../api";
+import Account from "./Account";
+import { ROUTES } from "../../rout/router";
 
 export default function Login() 
 {
@@ -17,13 +19,8 @@ export default function Login()
 
             localStorage.setItem("token", user.token);
 
-            const token = localStorage.getItem("token");
-            const ordersResponse = await axios.get(CARD, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            
             showSuccess("Login successful");
-           // navigate("/home");
+            navigate(ROUTES.ACCOUNT);  
         } 
         catch (err)
         {
@@ -31,5 +28,17 @@ export default function Login()
         }
 };
 
-    return <AuthForm title="Login" buttonText="Login to your account" onSubmit={handleLogin} />;
+    return (
+        <AuthForm
+            title="Login"
+            buttonText="Login"
+            onSubmit={({ email, password }) => handleLogin({ email, password })}
+            footerText="Don't have an account?"
+            footerLink={{ href: "/register", text: "Register here" }}
+            fields={[
+                { label: "Email", type: "text", key: "email" },
+                { label: "Password", type: "password", key: "password" },
+            ]}
+        />
+    );
 }

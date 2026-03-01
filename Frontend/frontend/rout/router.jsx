@@ -9,8 +9,9 @@ import DetailItemCatalog from "../src/catalog/DetailItemCatalog";
 import { getBooks } from "../loaders/booksloader";
 import { getBook } from "../loaders/bookloader";
 
-
-//import Basket from "./Basket";
+import Basket from "../src/basket/Basket";
+import Account from "../src/auth/Account";
+import ChangePassword from "../src/auth/ChangePassword";
 
 export const ROUTES = {
   HOME: "/",
@@ -18,6 +19,8 @@ export const ROUTES = {
   BASKET: "/basket",
   LOGIN: "/login",
   REGISTER: "/register",
+  ACCOUNT: "/account",
+  CHANGE_PASSWORD: "/account/change-password",
 };
 
 const router = createBrowserRouter([
@@ -43,11 +46,21 @@ const router = createBrowserRouter([
                 element: <DetailItemCatalog />,
                 loader: getBook
             }, 
-           // {
-              //  path: "basket",
-               // element: <Basket />,
-           // }, 
-             
+            {
+                path: "basket",
+                element: <Basket />,
+            }, 
+            {
+                path: "account",
+                element: <Account />,
+                children:[
+                    {
+                    path: "change-password",
+                    element: <ChangePassword />,
+                    },  
+                ]
+            }
+                           
         ]
     },
 

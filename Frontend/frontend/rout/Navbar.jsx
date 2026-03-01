@@ -17,7 +17,7 @@ export default function Navbar()
             <p onClick={() => navigate("/home")}>Home</p>
             <p onClick={() => navigate("/catalog")}>Catalog</p>
             <p onClick={() => navigate("/basket")}>Basket</p>
-            <p onClick={() => navigate("/login")}>Account</p>
+            <p onClick={() => navigate("/account")}>Account</p>
         </div>
         </div>
     );

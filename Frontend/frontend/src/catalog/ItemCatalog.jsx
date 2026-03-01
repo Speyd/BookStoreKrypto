@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./ItemCatalog.css";
+import { ROUTES } from "../../rout/router";
 
 export default function ItemCatalog({ data }) 
 {
@@ -16,7 +17,7 @@ export default function ItemCatalog({ data })
         <p className="author">{data.author}</p>
         <p className="price">{data.priceEth} ETH</p>
         <div className="buttons">
-          <button onClick={() => navigate(`/catalog/${data.id}`)}>Подробнее</button>
+          <button onClick={() => navigate(`${ROUTES.CATALOG}/${data.id}`)}>Подробнее</button>
         </div>
       </div>
     </div>

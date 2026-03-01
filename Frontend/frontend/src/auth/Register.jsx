@@ -23,5 +23,17 @@ export default function Register()
         }
     };
 
-  return <AuthForm title="Register" buttonText="Create new account" onSubmit={handleRegister} />;
+    return (
+        <AuthForm
+            title="Register"
+            buttonText="Create Account"
+            onSubmit={({ email, password }) => handleRegister({ email, password })}
+            footerText="Already have an account?"
+            footerLink={{ href: "/login", text: "Login here" }}
+            fields={[
+                { label: "Email", type: "text", key: "email" },
+                { label: "Password", type: "password", key: "password" },
+            ]}
+        />
+    );
 }

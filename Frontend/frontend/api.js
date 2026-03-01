@@ -1,7 +1,10 @@
 export const API_BASE = import.meta.env.VITE_API_BASE;
 export const AUTH = `${API_BASE}/api/auth`;
+export const AUTH_ME = `${API_BASE}/api/auth/me`;
 export const AUTH_REGISTER = `${AUTH}/register`;
 export const AUTH_LOGIN = `${AUTH}/login`;
+export const AUTH_CHANGE_PASSWORD= `${AUTH}/change-password`;
 export const BOOKS = `${API_BASE}/api/books`;
 export const CARD = `${API_BASE}/api/card`;
-
+export const CONTRACT = `${API_BASE}/api/contract/info`;
+export const ORDER = `${API_BASE}/api/order`;

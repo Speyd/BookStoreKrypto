@@ -35,7 +35,9 @@ public class CardController : ControllerBase
                 c.BookId,
                 c.Quantity,
                 BookTitle = c.Book.Title,
-                PriceEth = c.Book.PriceEth
+                Author = c.Book.Author,
+                PriceEth = c.Book.PriceEth,
+                ImageUrl = c.Book.ImageUrl,
             })
             .ToList();
 
@@ -56,6 +58,7 @@ public class CardController : ControllerBase
         var cartItem = _context.CartItems
             .FirstOrDefault(c => c.BookId == dto.BookId && c.UserId == userId);
 
+        Console.WriteLine($"fffffffffffffffffffffff: {cartItem == null}");
         if (cartItem == null)
         {
             cartItem = new CartItem

@@ -1,48 +1,53 @@
 import React from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { API_BASE } from "../../api";
+import { CARD } from "../../api";
 import "./DetailItemCatalog.css";
+import { showSuccess, showError } from "../ui/notifications";
 
 export default function DetailItemCatalog() 
 {
     const book = useLoaderData();
     const navigate = useNavigate();
 
-  const addToBasket = async () => {
-    try {
-      const token = localStorage.getItem("token");
-      if (!token) return alert("Сначала войдите в аккаунт");
+    const addToBasket = async () => 
+    {
+        try 
+        {
+            const token = localStorage.getItem("token");
+            if (!token) return showError("First, log in to your account");
 
-      await axios.post(
-        `${API_BASE}/api/card`,
-        { bookId: book.id, quantity: 1 },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+            await axios.post(
+                CARD,
+                { bookId: book.id, quantity: 1 },
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
 
-      alert("Книга добавлена в корзину!");
-    } catch (err) {
-      console.error("Ошибка добавления", err);
-      alert("Ошибка при добавлении");
-    }
-  };
+            showSuccess("The book has been added to your cart!");
+        }
+        catch (err) 
+        {
+            console.error("Error adding", err);
+            showError("Error adding.");
+        }
+    };
 
-  if (!book) return <div>Загрузка...</div>;
+  if (!book) return <div>Loading...</div>;
 
    return (
     <div className="detail-page">
       <button className="back-button" onClick={() => navigate(-1)}>
-        ← Вернуться назад
+        ← Go back
       </button>
 
       <div className="detail-card">
         <img src={book.imageUrl} alt={book.title} />
         <div className="detail-info">
           <h1>{book.title}</h1>
-          <p><strong>Автор:</strong> {book.author}</p>
-          <p className="price"><strong>Цена:</strong> {book.priceEth} ETH</p>
+          <p><strong>Author:</strong> {book.author}</p>
+          <p className="price"><strong>Price:</strong> {book.priceEth} ETH</p>
           <p className="description">{book.description}</p>
-          <button onClick={addToBasket}>Добавить в корзину</button>
+          <button onClick={addToBasket}>Add to basket</button>
         </div>
       </div>
     </div>
