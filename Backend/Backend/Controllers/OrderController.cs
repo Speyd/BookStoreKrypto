@@ -3,7 +3,6 @@ using Backend.DTOs.Basket.Update;
 using Backend.DTOs.Confirm;
 using Backend.Models.Baskets.Enum;
 using Backend.Models.Baskets;
-using Backend.Models.Profiles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
