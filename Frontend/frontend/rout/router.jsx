@@ -1,7 +1,8 @@
 import { createBrowserRouter } from "react-router";
-import App from "./App";
-import Login from "./auth/Login.jsx";
-import Register from "./auth/Register.jsx";
+import App from "../src/App";
+import Login from "../src/auth/Login";
+import Register from "../src/auth/Register";
+
 
 //import HomePage from "./HomePage";
 //import { getBooks } from "./loaders/booksloader";

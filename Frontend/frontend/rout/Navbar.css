@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 70px;
+
+  padding: 0 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+/* Лого */
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #007bff;
+  margin: 0;
+  
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+.logo:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+/* Контейнер ссылок */
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+
+}
+
+/* Ссылки */
+.nav-links p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #444;
+  cursor: pointer;
+  position: relative;
+  transition: 0.2s ease;
+}
+
+/* Hover эффект */
+.nav-links p:hover {
+  color: #007bff;
+}
+
+/* Линия снизу */
+.nav-links p::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: #007bff;
+  transition: width 0.25s ease;
+}
+
+.nav-links p:hover::after {
+  width: 100%;
+}

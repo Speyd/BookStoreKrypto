@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { RouterProvider } from "react-router-dom";
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import router from './router.jsx'
+import router from '../rout/router';
 
 
 createRoot(document.getElementById('root')).render(

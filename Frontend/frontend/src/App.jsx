@@ -2,12 +2,18 @@ import './App.css'
 import { Outlet } from "react-router";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
+import Navbar from '../rout/Navbar';
 
 export default function App() {
 
     return (
       <div>
-        <Outlet />
+        <Navbar />
+
+        <div style={{ paddingTop: "80px" }}>
+          <Outlet />
+        </div>
+
         <ToastContainer 
         position="top-right"
         autoClose={3000}
@@ -21,5 +27,5 @@ export default function App() {
         theme="colored"
       />
       </div> 
-);
+  );
 }
