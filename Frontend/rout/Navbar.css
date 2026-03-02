@@ -2,10 +2,15 @@
   box-sizing: border-box;
 }
 
+
 body {
   margin: 0;
   overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: #e0f7fa;
+  padding-top: 60px;
 }
+
 
 .navbar {
   position: fixed;

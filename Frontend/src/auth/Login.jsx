@@ -5,6 +5,7 @@ import { showSuccess, showError } from "../ui/notifications";
 import { CARD, AUTH_LOGIN } from "../../api";
 import Account from "./Account";
 import { ROUTES } from "../../rout/router";
+import { useEffect } from "react";
 
 export default function Login() 
 {
@@ -26,7 +27,14 @@ export default function Login()
         {
             showError("Login error");
         }
-};
+    };
+
+    useEffect(() => 
+    {
+        const token = localStorage.getItem("token");
+        if (token) 
+            navigate(ROUTES.ACCOUNT);
+    }, [navigate]);
 
     return (
         <AuthForm

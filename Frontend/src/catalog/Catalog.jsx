@@ -8,8 +8,9 @@ export default function Catalog()
 {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
-    useEffect(() => 
+  useEffect(() => 
     {
         const fetchBooks = async () => {
         try 
@@ -30,13 +31,26 @@ export default function Catalog()
         fetchBooks();
     }, []);
 
+  const filteredBooks = books.filter(book =>
+    book.title.toLowerCase().includes(search.toLowerCase())
+  );
+
   if (loading) return <div className="catalog-loading">Loading books...</div>;
 
   return (
     <div className="catalog-page">
       <h1 className="catalog-title">Explore Our Books</h1>
+
+        <input
+          type="text"
+          placeholder="Search by book name..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="catalog-search"
+        />
+      
       <div className="books-grid">
-        {books.map((book) => (
+        {filteredBooks.map((book) => (
           <ItemCatalog key={book.id} data={book} />
         ))}
       </div>

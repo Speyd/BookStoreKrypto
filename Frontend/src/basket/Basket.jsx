@@ -81,6 +81,12 @@ export default function Basket()
     {
         try 
         {
+            if(quantity <= 0)
+            {
+                removeFromBasket(itemId);
+                return;
+            }
+
             await axios.patch(`${CARD}/${itemId}`, 
                 {quantity}, 
                 {headers: { Authorization: `Bearer ${token}` },

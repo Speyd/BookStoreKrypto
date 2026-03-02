@@ -75,7 +75,7 @@ export default function Account()
             </div>
 
             <div className="account-actions">
-            <button className="btn btn-primary" onClick={() => navigate("/orders")}>
+            <button className="btn btn-primary" onClick={() => navigate(ROUTES.ORDERS)}>
                 My purchases
             </button>
 

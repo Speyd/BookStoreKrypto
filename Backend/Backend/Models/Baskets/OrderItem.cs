@@ -1,4 +1,6 @@
-﻿namespace Backend.Models.Baskets;
+﻿using Backend.Models.StoreItem;
+
+namespace Backend.Models.Baskets;
 
 public class OrderItem
 {
@@ -7,4 +9,6 @@ public class OrderItem
     public int BookId { get; set; }
     public int Quantity { get; set; }
     public decimal PriceEth { get; set; }
+
+    public Book Book { get; set; }
 }

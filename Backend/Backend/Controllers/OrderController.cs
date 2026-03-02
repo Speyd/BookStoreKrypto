@@ -51,7 +51,8 @@ public class OrderController : ControllerBase
                 OrderId = order.Id,
                 BookId = book.Id,
                 Quantity = itemDto.Quantity,
-                PriceEth = book.PriceEth
+                PriceEth = book.PriceEth,
+                Book = book,
             };
 
             order.TotalEth += book.PriceEth * itemDto.Quantity;
@@ -98,21 +99,23 @@ public class OrderController : ControllerBase
         int userId = int.Parse(userIdClaim.Value);
 
         var orders = _context.Orders
-            .Where(o => o.UserId == userId)
-            .Select(o => new
-            {
-                o.Id,
-                o.TotalEth,
-                o.CreatedAt,
-                o.Status,
-                Items = o.Items.Select(oi => new
-                {
-                    oi.BookId,
-                    oi.Quantity,
-                    oi.PriceEth
-                }).ToList()
-            })
-            .ToList();
+             .Where(o => o.UserId == userId)
+             .Select(o => new
+             {
+                 o.Id,
+                 o.TotalEth,
+                 o.CreatedAt,
+                 o.Status,
+                 Items = o.Items.Select(oi => new
+                 {
+                     oi.Book.Author,
+                     oi.Book.Id,
+                     oi.Book.ImageUrl,
+                     oi.Book.PriceEth,
+                     oi.Quantity
+                 }).ToList()
+             })
+             .ToList();
 
         return Ok(orders);
     }

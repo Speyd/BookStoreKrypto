@@ -10,6 +10,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Backend.DTOs.Auth.Update;
+using Nethereum.Contracts.Standards.ERC20.TokenList;
 
 namespace Backend.Controllers;
 
@@ -41,7 +42,6 @@ public class AuthController : ControllerBase
 
         var hasher = new PasswordHasher<User>();
         user.PasswordHash = hasher.HashPassword(user, dto.Password);
-
 
         _context.Users.Add(user);
         _context.SaveChanges();

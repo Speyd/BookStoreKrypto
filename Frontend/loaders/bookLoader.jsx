@@ -1,4 +1,4 @@
-import { getBooks } from "./booksloader";
+import { getBooks } from "./booksLoader";
 
 export const getBook = async ({params}) => 
 {

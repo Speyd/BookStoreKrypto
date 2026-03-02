@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Router } from "react-router";
 import App from "../src/App";
 
 import Login from "../src/auth/Login";
@@ -6,21 +6,24 @@ import Register from "../src/auth/Register";
 
 import Catalog from "../src/catalog/Catalog";
 import DetailItemCatalog from "../src/catalog/DetailItemCatalog";
-import { getBooks } from "../loaders/booksloader";
-import { getBook } from "../loaders/bookloader";
+import { getBook } from "../loaders/bookLoader";
 
 import Basket from "../src/basket/Basket";
 import Account from "../src/auth/Account";
 import ChangePassword from "../src/auth/ChangePassword";
+import Orders from "../src/order/Orders";
+import Home from "../src/home/Home";
 
 export const ROUTES = {
-  HOME: "/",
+  APP: "/",
+  HOME: "/home",
   CATALOG: "/catalog",
   BASKET: "/basket",
   LOGIN: "/login",
   REGISTER: "/register",
   ACCOUNT: "/account",
   CHANGE_PASSWORD: "/account/change-password",
+  ORDERS: "/account/orders",
 };
 
 const router = createBrowserRouter([
@@ -28,6 +31,10 @@ const router = createBrowserRouter([
         path: "/",
         element: <App />,
         children: [
+            {
+                path: "home",
+                element: <Home />,
+            }, 
             {
                 path: "register",
                 element: <Register />,
@@ -39,7 +46,6 @@ const router = createBrowserRouter([
             {
                 path: "catalog",
                 element: <Catalog />,
-                loader: getBooks
             },
             {
                 path: "catalog/:id",
@@ -58,6 +64,10 @@ const router = createBrowserRouter([
                     path: "change-password",
                     element: <ChangePassword />,
                     },  
+                    {
+                        path: "orders",
+                        element: <Orders />,
+                    }, 
                 ]
             }
                            
