@@ -8,7 +8,7 @@ body {
   overflow-x: hidden;
   font-family: 'Poppins', sans-serif;
   background: #e0f7fa;
-  padding-top: 60px;
+
 }
 
 
@@ -33,7 +33,6 @@ body {
   z-index: 1000;
 }
 
-/* Лого */
 .logo {
   display: flex;
   align-items: center;
@@ -50,7 +49,6 @@ body {
   opacity: 0.8;
 }
 
-/* Контейнер ссылок */
 .nav-links {
   display: flex;
   gap: 40px;
@@ -58,7 +56,6 @@ body {
 
 }
 
-/* Ссылки */
 .nav-links p {
   margin: 0;
   font-size: 15px;
@@ -70,12 +67,10 @@ body {
   transition: 0.2s ease;
 }
 
-/* Hover эффект */
 .nav-links p:hover {
   color: #007bff;
 }
 
-/* Линия снизу */
 .nav-links p::after {
   content: "";
   position: absolute;

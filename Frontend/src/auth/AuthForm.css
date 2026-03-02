@@ -3,14 +3,15 @@ body, html {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-
   background: linear-gradient(135deg, #e0f7fa, #c8e6c9);
   background-size: cover; 
   background-repeat: no-repeat;
   background-attachment: fixed;
+
+  display: flex;               /* добавлено */
+  justify-content: center;     /* горизонтальное центрирование */
+  align-items: center;         /* вертикальное центрирование */
 }
-
-
 .auth-form {
   width: 100%;
   min-width: 400px;

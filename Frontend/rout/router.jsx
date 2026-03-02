@@ -14,6 +14,11 @@ import ChangePassword from "../src/auth/ChangePassword";
 import Orders from "../src/order/Orders";
 import Home from "../src/home/Home";
 
+import AdminDashboardCard from "../src/admin/dashboard/AdminDashboard";
+import AdminUsers from "../src/admin/user/AdminUsers";
+import AdminBooks from "../src/admin/book/AdminBooks";
+import AdminOrders from "../src/admin/order/AdminOrders";
+
 export const ROUTES = {
   APP: "/",
   HOME: "/home",
@@ -30,7 +35,11 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <App />,
-        children: [
+        children: [     
+            {
+                path: "admin",
+                element: <AdminDashboardCard />,
+            },
             {
                 path: "home",
                 element: <Home />,
@@ -69,8 +78,25 @@ const router = createBrowserRouter([
                         element: <Orders />,
                     }, 
                 ]
-            }
-                           
+            },
+            {
+            path: "admin",
+            element: <AdminDashboardCard />,
+            children: [
+            {
+                path: "users",
+                element: <AdminUsers />,
+            },
+            {
+                path: "books",
+                element: <AdminBooks />,
+            },
+            {
+                path: "orders",
+                element: <AdminOrders />,
+            },
+            ],
+        },
         ]
     },
 
