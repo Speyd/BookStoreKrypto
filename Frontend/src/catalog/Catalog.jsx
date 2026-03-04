@@ -3,13 +3,14 @@ import axios from "axios";
 import { BOOKS } from "../../api";
 import "./Catalog.css";
 import ItemCatalog from "./ItemCatalog";
+import { useLoaderData } from "react-router";
 
 export default function Catalog() 
 {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-
+const book = useLoaderData();
   useEffect(() => 
     {
         const fetchBooks = async () => {
@@ -38,22 +39,24 @@ export default function Catalog()
   if (loading) return <div className="catalog-loading">Loading books...</div>;
 
   return (
-    <div className="catalog-page">
-      <h1 className="catalog-title">Explore Our Books</h1>
+   <div className="catalog-page">
+  <h1 className="catalog-title">Explore Our Books</h1>
 
-        <input
-          type="text"
-          placeholder="Search by book name..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="catalog-search"
-        />
-      
-      <div className="books-grid">
-        {filteredBooks.map((book) => (
-          <ItemCatalog key={book.id} data={book} />
-        ))}
-      </div>
+  <input
+    type="text"
+    placeholder="Search by book name..."
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+    className="catalog-search"
+  />
+
+  <div className="books-grid-container">
+    <div className="books-grid">
+      {filteredBooks.map((book) => (
+        <ItemCatalog key={book.id} data={book} />
+      ))}
     </div>
+  </div>
+</div>
   );
 }

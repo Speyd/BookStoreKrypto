@@ -66,3 +66,19 @@
   background: #0056b3;
   transform: scale(1.05);
 }
+
+.favorite-icon {
+  font-size: 24px;
+  cursor: pointer;
+  margin-top: 10px;
+  color: #ccc;
+  transition: 0.3s ease;
+}
+
+.favorite-icon:hover {
+  transform: scale(1.2);
+}
+
+.favorite-icon.active {
+  color: #ff3b3b;
+}

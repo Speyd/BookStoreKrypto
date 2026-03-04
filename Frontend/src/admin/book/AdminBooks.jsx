@@ -57,12 +57,17 @@ const AdminBooks = () => {
 
           <div className="book-info">
             <h4>{book.title}</h4>
+            <p>ID: {book.id}</p>
             <p>Author: {book.author}</p>
             <p>Price: {book.priceEth} ETH</p>
           </div>
 
           <div className="book-actions">
-            <UpdateBookForm bookId={book.id} onSuccess={fetchBooks} />
+            <UpdateBookForm 
+              book={book}    
+              bookId={book.id} 
+              onSuccess={fetchBooks} 
+            />
             <button
               className="delete-btn"
               onClick={() => handleDelete(book.id)}

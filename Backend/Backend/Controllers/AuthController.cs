@@ -29,7 +29,7 @@ public class AuthController : ControllerBase
     public IActionResult Register([FromBody] RegisterDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Password))
-            return BadRequest("Email и пароль обязательны");
+            return BadRequest("Email and password are required");
 
         if (_context.Users.Any(u => u.Email == dto.Email))
             return BadRequest("User already exists");

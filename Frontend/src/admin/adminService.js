@@ -1,5 +1,5 @@
 import axios from "axios";
-import { ADMIN } from "../../api";
+import { ADMIN, AUTH_ME } from "../../api";
 
 const getAuthHeader = () => {
   const token = localStorage.getItem("token");
@@ -10,8 +10,10 @@ const getAuthHeader = () => {
   };
 };
 
-export const getUsers = async () => {
-  return await axios.get(`${ADMIN}/users`, getAuthHeader());
+export const getUsers = async (email = "") => {
+  let url = `${ADMIN}/users`;
+  if (email) url += `?email=${encodeURIComponent(email)}`;
+  return await axios.get(url, getAuthHeader());
 };
 
 export const addUser = async (data) => {
@@ -26,11 +28,17 @@ export const changeUserRole = async (userId, data) => {
   );
 };
 
-export const getUserOrders = async (userId) => {
-  return await axios.get(
-    `${ADMIN}/user/${userId}/orders`,
-    getAuthHeader()
-  );
+
+export const getUserOrders = async (email = "") => {
+  let url = `${ADMIN}/orders`;
+  if (email) url += `?email=${encodeURIComponent(email)}`;
+  return await axios.get(url, getAuthHeader());
+};
+
+
+export const getCurrentUser = async () => {
+  const res = await axios.get(`${AUTH_ME}`, getAuthHeader());
+  return res.data;
 };
 
 export const getBooks = async () => {

@@ -56,11 +56,10 @@
 }
 
 .update-wrapper .admin-form {
-  display: none; /* форма изначально скрыта */
+  display: none;
 }
 
-/* Показываем форму, когда есть класс open */
 .update-wrapper .admin-form.open {
-  display:block; /* или block/flex в зависимости от стиля */
+  display:block;
   flex-direction: column;
 }

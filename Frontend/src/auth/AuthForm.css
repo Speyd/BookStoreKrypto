@@ -8,9 +8,9 @@ body, html {
   background-repeat: no-repeat;
   background-attachment: fixed;
 
-  display: flex;               /* добавлено */
-  justify-content: center;     /* горизонтальное центрирование */
-  align-items: center;         /* вертикальное центрирование */
+  display: flex;             
+  justify-content: center;    
+  align-items: center;  
 }
 .auth-form {
   width: 100%;

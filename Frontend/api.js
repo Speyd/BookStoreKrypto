@@ -10,3 +10,4 @@ export const CARD = `${API}/card`;
 export const CONTRACT = `${API}/contract/info`;
 export const ORDER = `${API}/order`;
 export const ADMIN = `${API}/admin`;
+export const FAVORITES = `${API}/favorites`;

@@ -27,36 +27,23 @@ public class AdminController : ControllerBase
         _context = context;
     }
 
-    [HttpGet("userss")]
-    [AllowAnonymous]
-    public async Task<IActionResult> Add()
-    {
-
-        var user = new User
-        {
-            Email = "nikitakolesnik.w123@gmail.com",
-            Role = UserRole.Admin,
-        };
-
-        var hasher = new PasswordHasher<User>();
-        user.PasswordHash = hasher.HashPassword(user, "qwerty123");
-
-        _context.Users.Add(user);
-        _context.SaveChanges();
-
-        return Ok(new { user.Id, user.Email });
-    }
-
     [HttpGet("users")]
-    [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> GetUsers()
+    [Authorize(Roles = "Admin,SuperAdmin")]
+    public async Task<IActionResult> GetUsers([FromQuery] string email = null)
     {
-        var users = await _context.Users
+        var query = _context.Users.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(email))
+        {
+            query = query.Where(u => u.Email.Contains(email));
+        }
+
+        var users = await query
             .Select(u => new UserDto
             {
                 Id = u.Id,
                 Email = u.Email,
-                Role = u.Role.ToString() 
+                Role = u.Role.ToString()
             })
             .ToListAsync();
 
@@ -64,7 +51,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpPost("user/{userId}/change-role")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> ChangeUserRole(int userId, [FromBody] ChangeUserRoleDto dto)
     {
         if (dto == null || userId == 0 || string.IsNullOrWhiteSpace(dto.NewRole))
@@ -84,7 +71,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpPost("user/add")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public IActionResult AddUser([FromBody] RegisterAdminDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Password))
@@ -111,39 +98,9 @@ public class AdminController : ControllerBase
         return Ok(new { user.Id, user.Email });
     }
 
-    [HttpGet("user/{userId}/orders")]
-    [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> GetUserOrders(int userId)
-    {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null)
-            return NotFound(new { message = "User not found" });
-
-        var orders = _context.Orders
-           .Where(o => o.UserId == userId)
-           .Select(o => new
-           {
-               o.Id,
-               o.TotalEth,
-               o.CreatedAt,
-               o.Status,
-               Items = o.Items.Select(oi => new
-               {
-                   oi.Book.Author,
-                   oi.Book.Id,
-                   oi.Book.ImageUrl,
-                   oi.Book.PriceEth,
-                   oi.Quantity
-               }).ToList()
-           })
-           .ToList();
-
-        return Ok(orders);
-    }
-
 
     [HttpGet("books")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> GetBooks()
     {
         var books = await _context.Books.ToListAsync();
@@ -152,7 +109,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpPost("books/add")]
-    [Authorize(Roles = "Admin")]
+    [AllowAnonymous]
     public async Task<IActionResult> AddBooks([FromBody] Book book)
     {
         if (book == null)
@@ -165,7 +122,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpDelete("books/{bookId}/delete")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> DeleteBook(int bookId)
     {
         var book = await _context.Books.FindAsync(bookId);
@@ -184,7 +141,7 @@ public class AdminController : ControllerBase
 
 
     [HttpPut("books/{bookId}/update")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> UpdateBook(int bookId, [FromBody] UpdateBookDto dto)
     {
         var book = await _context.Books.FindAsync(bookId);
@@ -203,7 +160,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpPut("books/{bookId}/update/price")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> UpdateBookPrice(int bookId, [FromBody] UpdatePriceDto dto)
     {
         if (dto.Price <= 0)
@@ -220,7 +177,7 @@ public class AdminController : ControllerBase
     }
 
     [HttpGet("books/search")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> SearchBooks([FromQuery] string query)
     {
         if (string.IsNullOrWhiteSpace(query))
@@ -232,4 +189,43 @@ public class AdminController : ControllerBase
 
         return Ok(books);
     }
+
+
+    [HttpGet("orders")]
+    [Authorize(Roles = "Admin,SuperAdmin")]
+    public async Task<IActionResult> GetOrders([FromQuery] string email = null)
+    {
+        var query = _context.Orders
+            .Include(o => o.User)
+            .Include(o => o.Items)
+                .ThenInclude(oi => oi.Book)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(email))
+        {
+            query = query.Where(o => o.User.Email == email);
+        }
+
+        var orders = await query
+           .Select(o => new
+           {
+               o.Id,
+               o.TotalEth,
+               o.CreatedAt,
+               Status = o.Status.ToString(),
+               UserEmail = o.User.Email,
+               Items = o.Items.Select(oi => new
+               {
+                   oi.Book.Id,
+                   oi.Book.Author,
+                   oi.Book.ImageUrl,
+                   oi.Book.PriceEth,
+                   oi.Quantity
+               }).ToList()
+           })
+           .ToListAsync();
+
+        return Ok(orders);
+    }
+
 }

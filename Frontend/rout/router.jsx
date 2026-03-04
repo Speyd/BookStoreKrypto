@@ -18,6 +18,9 @@ import AdminDashboardCard from "../src/admin/dashboard/AdminDashboard";
 import AdminUsers from "../src/admin/user/AdminUsers";
 import AdminBooks from "../src/admin/book/AdminBooks";
 import AdminOrders from "../src/admin/order/AdminOrders";
+import BalancePage from "../src/admin/BalancePage";
+import Favorites from "../src/favorites/Favorites";
+
 
 export const ROUTES = {
   APP: "/",
@@ -52,6 +55,10 @@ const router = createBrowserRouter([
                 path: "login",
                 element: <Login />,
             }, 
+            {
+                path: "favor",
+                element: <Favorites />,
+            },
             {
                 path: "catalog",
                 element: <Catalog />,
@@ -94,6 +101,10 @@ const router = createBrowserRouter([
             {
                 path: "orders",
                 element: <AdminOrders />,
+            },
+            {
+                path: "balance",
+                element: <BalancePage />,
             },
             ],
         },

@@ -11,7 +11,6 @@
   color: #333;
 }
 
-/* Форма добавления пользователя */
 .add-user-form {
   background: white;
   padding: 25px;
@@ -95,4 +94,55 @@
 .user-card button:hover {
   background: #b91c1c;
   transform: translateY(-2px);
+}
+
+
+.user-search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-search-form input {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  width: 300px;
+}
+
+.user-search-form button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-search-form button:hover {
+  background: linear-gradient(135deg, #3730a3, #2c1f91);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.user-info select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #f9f9f9;
+}
+
+.user-info select:hover {
+  border-color: #4f46e5;
+  background-color: #f0f4ff;
 }

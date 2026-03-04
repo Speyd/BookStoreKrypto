@@ -1,5 +1,6 @@
 .orders-container {
   padding: 20px 0;
+    width: 100%;
 }
 
 .orders-container input {
@@ -26,20 +27,27 @@
 .order-card {
   background: #ffffff;
   padding: 20px;
-  margin-top: 15px;
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  width: 100%;        
+  max-width: none;  
+  box-sizing: border-box;
 }
 
 .order-card p {
   margin: 5px 0;
   color: #444;
+  font-size: 15px;
 }
 
 .order-card div {
-  margin-left: 15px;
+  margin-left: 0;    
   margin-top: 5px;
   padding: 8px;
   background: #f9fafb;
   border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }

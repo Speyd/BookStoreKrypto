@@ -1,18 +1,19 @@
 import React, { useState } from "react";
 import "./AddUserForm.css";
 import { addUser } from "../../adminService";
+import { Roles } from "../../Role";
 
 const AddUserForm = ({ onSuccess }) => {
   const [form, setForm] = useState({
     email: "",
     password: "",
-    role: "User",
+    role: Roles.USER,
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     await addUser(form);
-    setForm({ email: "", password: "", role: "User" });
+    setForm({ email: "", password: "", role: Roles.USER });
     onSuccess();
   };
 

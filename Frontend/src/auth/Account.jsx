@@ -36,7 +36,6 @@ export default function Account()
             {
                 console.error(err);
                 navigate(ROUTES.LOGIN);
-                showError("Failed to load user data");
             } 
             finally 
             {
@@ -45,7 +44,7 @@ export default function Account()
         };
 
         fetchUser();
-    }, [navigate]);
+    }, []);
 
     const handleLogout = () => 
     {

@@ -1,4 +1,5 @@
 ﻿using Backend.Models.Baskets.Enum;
+using Backend.Models.Profiles;
 
 namespace Backend.Models.Baskets;
 
@@ -12,5 +13,6 @@ public class Order
 
     public OrderStatus Status { get; set; } = OrderStatus.PendingPayment;
 
+    public User User { get; set; }
     public List<OrderItem> Items { get; set; } = new();
 }
