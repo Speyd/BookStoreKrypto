@@ -1,16 +1,13 @@
+using Backend.Build;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("ReactCors", policy =>
-    {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
 
+BuildPolicy.Build(builder);
+BuildDb.Build(builder);
+BuildJwt.Build(builder);
+BuildBlockchain.Build(builder);
 
 var app = builder.Build();
 
